@@ -3,6 +3,12 @@ import { ref } from 'vue'
 import offerPreview from './assets/offer-reference.png'
 
 const isSent = ref(false)
+const isSending = ref(false)
+const formMessage = ref('')
+const formError = ref(false)
+
+const telegramBotToken = import.meta.env.VITE_BOT_TOKEN
+const telegramChatId = import.meta.env.VITE_CHAT_ID
 
 const services = [
   {
@@ -57,6 +63,64 @@ const packages = [
     features: ['ERP modullar', 'Analitika paneli', 'Marketing voronkasi'],
   },
 ]
+
+const formatTelegramMessage = ({ name, phone, project }) => [
+  'Yangi zayavka',
+  '',
+  `Ism: ${name}`,
+  `Telefon: ${phone}`,
+  `Loyiha turi: ${project}`,
+  `Vaqt: ${new Date().toLocaleString('uz-UZ')}`,
+].join('\n')
+
+const handleSubmit = async (event) => {
+  const form = event.currentTarget
+  const formData = new FormData(form)
+  const lead = {
+    name: String(formData.get('name') ?? '').trim(),
+    phone: String(formData.get('phone') ?? '').trim(),
+    project: String(formData.get('project') ?? '').trim(),
+  }
+
+  isSent.value = false
+  formError.value = false
+  formMessage.value = ''
+
+  if (!telegramBotToken || !telegramChatId) {
+    formError.value = true
+    formMessage.value = 'Telegram bot token yoki chat ID topilmadi.'
+    return
+  }
+
+  isSending.value = true
+
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        chat_id: telegramChatId,
+        text: formatTelegramMessage(lead),
+      }),
+    })
+
+    if (!response.ok) {
+      throw new Error(`Telegram API javobi: ${response.status}`)
+    }
+
+    form.reset()
+    isSent.value = true
+    formMessage.value = 'Ariza qabul qilindi. Tez orada bog‘lanamiz.'
+  } catch (error) {
+    console.error('Telegramga yuborishda xatolik:', error)
+    formError.value = true
+    formMessage.value = 'Ariza yuborilmadi. Iltimos, keyinroq qayta urinib ko‘ring.'
+  } finally {
+    isSending.value = false
+  }
+}
 </script>
 
 <template>
@@ -78,6 +142,12 @@ const packages = [
         +998 93 621 67 17
       </a>
     </header>
+
+    <a class="floating-call" href="tel:+998936216717" aria-label="+998 93 621 67 17 raqamiga qo‘ng‘iroq qilish">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.91.33 1.8.63 2.65a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.43-1.2a2 2 0 0 1 2.11-.45c.85.3 1.74.51 2.65.63A2 2 0 0 1 22 16.92Z" />
+      </svg>
+    </a>
 
     <section id="top" class="hero-section" aria-labelledby="hero-title">
       <div class="hero-backdrop" aria-hidden="true">
@@ -198,14 +268,14 @@ const packages = [
         <p class="eyebrow">Aloqa</p>
         <h2 id="contact-title">Biznesingiz uchun sotadigan sayt va avtomatlashtirish rejasini tuzamiz.</h2>
       </div>
-      <form class="contact-form" aria-label="Loyiha uchun ariza" @submit.prevent="isSent = true">
+      <form class="contact-form" aria-label="Loyiha uchun ariza" @submit.prevent="handleSubmit">
         <label>
           Ism
-          <input type="text" name="name" placeholder="Ismingiz" />
+          <input type="text" name="name" placeholder="Ismingiz" required />
         </label>
         <label>
           Telefon
-          <input type="tel" name="phone" placeholder="+998 90 123 45 67" />
+          <input type="tel" name="phone" placeholder="+998 90 123 45 67" required />
         </label>
         <label>
           Loyiha turi
@@ -216,8 +286,12 @@ const packages = [
             <option>Marketing</option>
           </select>
         </label>
-        <button type="submit">{{ isSent ? 'Yuborildi' : 'Yuborish' }}</button>
-        <p v-if="isSent" class="form-note">Ariza qabul qilindi. Tez orada bog‘lanamiz.</p>
+        <button type="submit" :disabled="isSending">
+          {{ isSending ? 'Yuborilmoqda...' : isSent ? 'Yuborildi' : 'Yuborish' }}
+        </button>
+        <p v-if="formMessage" class="form-note" :class="{ 'is-error': formError }" aria-live="polite">
+          {{ formMessage }}
+        </p>
       </form>
     </section>
   </main>

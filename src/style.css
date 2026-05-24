@@ -196,6 +196,63 @@ button {
   box-shadow: 7px 7px 0 var(--ink);
 }
 
+.floating-call {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0 rgba(255, 189, 18, 0.48),
+    7px 7px 0 var(--ink),
+    0 18px 42px rgba(8, 8, 8, 0.2);
+  animation:
+    callFloat 2.8s ease-in-out infinite,
+    callGlow 1.8s ease-in-out infinite;
+}
+
+.floating-call::before,
+.floating-call::after {
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  content: "";
+  border: 2px solid rgba(255, 189, 18, 0.58);
+  border-radius: inherit;
+  animation: callRing 1.9s ease-out infinite;
+}
+
+.floating-call::after {
+  animation-delay: 650ms;
+}
+
+.floating-call svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.45;
+  animation: callWiggle 1.45s ease-in-out infinite;
+}
+
+.floating-call:hover {
+  transform: translate(-3px, -3px);
+  box-shadow:
+    0 0 0 8px rgba(255, 189, 18, 0.18),
+    10px 10px 0 var(--ink),
+    0 22px 46px rgba(8, 8, 8, 0.24);
+}
+
 .hero-section {
   position: relative;
   display: flex;
@@ -819,11 +876,22 @@ button {
   box-shadow: 8px 8px 0 var(--ink);
 }
 
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+  transform: none;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
 .form-note {
   margin: 2px 0 0;
   color: var(--green);
   font-size: 15px;
   font-weight: 850;
+}
+
+.form-note.is-error {
+  color: var(--red);
 }
 
 :focus-visible {
@@ -939,6 +1007,69 @@ button {
   }
 }
 
+@keyframes callFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes callGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(255, 189, 18, 0.48),
+      7px 7px 0 var(--ink),
+      0 18px 42px rgba(8, 8, 8, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 14px rgba(255, 189, 18, 0),
+      7px 7px 0 var(--ink),
+      0 18px 48px rgba(8, 8, 8, 0.26);
+  }
+}
+
+@keyframes callRing {
+  from {
+    opacity: 0.72;
+    transform: scale(0.76);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes callWiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  18% {
+    transform: rotate(-12deg);
+  }
+
+  36% {
+    transform: rotate(12deg);
+  }
+
+  54% {
+    transform: rotate(-8deg);
+  }
+
+  72% {
+    transform: rotate(5deg);
+  }
+}
+
 @media (max-width: 1120px) {
   .nav-bar {
     width: min(100% - 32px, 920px);
@@ -1010,6 +1141,22 @@ button {
     min-width: 186px;
     min-height: 42px;
     font-size: 13px;
+  }
+
+  .floating-call {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 56px;
+    height: 56px;
+    box-shadow:
+      0 0 0 0 rgba(255, 189, 18, 0.48),
+      5px 5px 0 var(--ink),
+      0 16px 34px rgba(8, 8, 8, 0.2);
+  }
+
+  .floating-call svg {
+    width: 24px;
+    height: 24px;
   }
 
   .hero-section {
