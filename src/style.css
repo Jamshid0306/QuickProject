@@ -170,11 +170,23 @@ button {
 }
 
 .nav-cta {
-  min-width: 132px;
+  gap: 9px;
+  min-width: 206px;
   padding: 0 18px;
   color: var(--ink);
   background: var(--yellow);
   box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nav-cta svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+  flex: 0 0 auto;
 }
 
 .nav-cta:hover,
@@ -995,9 +1007,9 @@ button {
   }
 
   .nav-cta {
-    min-width: 118px;
+    min-width: 186px;
     min-height: 42px;
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .hero-section {
