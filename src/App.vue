@@ -281,6 +281,7 @@ const handleSubmit = async (event) => {
           Loyiha turi
           <select name="project">
             <option>Web-sayt</option>
+            <option value="Online magazin">Online magazin</option>
             <option>CRM / ERP</option>
             <option>Telegram bot</option>
             <option>Marketing</option>
