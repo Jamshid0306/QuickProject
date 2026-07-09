@@ -277,16 +277,31 @@ const handleSubmit = async (event) => {
           Telefon
           <input type="tel" name="phone" placeholder="+998 90 123 45 67" required />
         </label>
-        <label>
-          Loyiha turi
-          <select name="project">
-            <option>Web-sayt</option>
-            <option value="Online magazin">Online magazin</option>
-            <option>CRM / ERP</option>
-            <option>Telegram bot</option>
-            <option>Marketing</option>
-          </select>
-        </label>
+        <fieldset class="project-field">
+          <legend>Loyiha turi</legend>
+          <div class="project-options">
+            <label>
+              <input type="radio" name="project" value="Web-sayt" checked />
+              <span>Web-sayt</span>
+            </label>
+            <label>
+              <input type="radio" name="project" value="Online magazin" />
+              <span>Online magazin</span>
+            </label>
+            <label>
+              <input type="radio" name="project" value="CRM / ERP" />
+              <span>CRM / ERP</span>
+            </label>
+            <label>
+              <input type="radio" name="project" value="Telegram bot" />
+              <span>Telegram bot</span>
+            </label>
+            <label>
+              <input type="radio" name="project" value="Marketing" />
+              <span>Marketing</span>
+            </label>
+          </div>
+        </fieldset>
         <button type="submit" :disabled="isSending">
           {{ isSending ? 'Yuborilmoqda...' : isSent ? 'Yuborildi' : 'Yuborish' }}
         </button>
