@@ -69,7 +69,7 @@ const formatTelegramMessage = ({ name, phone, project }) => [
   '',
   `Ism: ${name}`,
   `Telefon: ${phone}`,
-  `Loyiha turi: ${project}`,
+  `Xizmat turi: ${project}`,
   `Vaqt: ${new Date().toLocaleString('uz-UZ')}`,
 ].join('\n')
 
@@ -278,7 +278,7 @@ const handleSubmit = async (event) => {
           <input type="tel" name="phone" placeholder="+998 90 123 45 67" required />
         </label>
         <fieldset class="project-field">
-          <legend>Loyiha turi</legend>
+          <legend>Xizmat turi</legend>
           <div class="project-options">
             <label>
               <input type="radio" name="project" value="Web-sayt" checked />
@@ -297,8 +297,12 @@ const handleSubmit = async (event) => {
               <span>Telegram bot</span>
             </label>
             <label>
-              <input type="radio" name="project" value="Marketing" />
-              <span>Marketing</span>
+              <input type="radio" name="project" value="Google reklama" />
+              <span>Google reklama</span>
+            </label>
+            <label>
+              <input type="radio" name="project" value="QR code menu" />
+              <span>QR code menu</span>
             </label>
           </div>
         </fieldset>
